@@ -130,21 +130,23 @@
       ctx.beginPath(); path(f); ctx.lineWidth = w; ctx.strokeStyle = colr; ctx.stroke(); }
   }
   if(window.d3 && window.topojson){
-    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }).then(topo => {
+    Promise.resolve().then(() => window.WORLD_TOPO || Promise.reject(new Error("map data file did not load"))).then(topo => {
       features = topojson.feature(topo, topo.objects.countries).features.filter(f => f.id !== "010"); features.forEach(f => f.data = byM49.get(String(f.id)) || null);
       $("loading").hidden = true; new ResizeObserver(resize).observe(canvas); resize(); turnTo(byIso.get(S.focus)); prewarm();
-    }).catch(e => fail("The map could not load (" + e.message + "). It comes from the internet; the questions below still work."));
+    }).catch(() => fail("The map could not load. Check that the vendor folder is complete; the questions below still work."));
   } else fail("D3 did not load from its CDN; the questions below still work.");
   let last = null, dragging = false, tweening = false; const spinFrom = performance.now();   /* the globe spins from the moment the page loads */
   if(window.d3){
     d3.timer(t => { if(S.spin && !S.flat && !dragging && !tweening && last != null && performance.now() > spinFrom){ S.rot[0] += (t - last) * .008; ortho.rotate(S.rot); draw(); } last = t; });
-    d3.select(canvas).call(d3.drag().on("start", () => dragging = true).on("end", () => dragging = false)
+    d3.select(canvas).call(d3.drag().filter(e => !e.type.startsWith("touch"))   /* touch scrolls the page; mouse and pen still turn the globe */
+      .on("start", () => dragging = true).on("end", () => dragging = false)
       .on("drag", e => { if(S.flat) return; const s = 75 / ortho.scale(); S.rot[0] += e.dx * s * 2; S.rot[1] = Math.max(-80, Math.min(80, S.rot[1] - e.dy * s * 2)); ortho.rotate(S.rot); draw(); }));
   }
   canvas.addEventListener("wheel", e => { const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    if(S.flat || Math.hypot(x - GCX, y - H / 2) > ortho.scale()) return;   /* outside the globe: leave the wheel to the page */
+    if(S.flat || !(e.ctrlKey || e.metaKey) || Math.hypot(x - GCX, y - H / 2) > ortho.scale()) return;   /* plain wheel scrolls the page; Ctrl/Cmd + wheel over the globe zooms it */
     e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12); }, {passive:false});
-  function zoomBy(f){ S.k = Math.max(.8, Math.min(6, S.k * f)); fit(); draw(); }
+  /* the globe can shrink to half size, and grows only to the space between the panels, so it never runs under them (flat map can zoom further) */
+  function zoomBy(f){ S.k = Math.max(.5, Math.min(S.flat ? 6 : 1, S.k * f)); fit(); draw(); }
   canvas.addEventListener("keydown", e => { const st = 10 / S.k, m = {ArrowLeft:[st,0], ArrowRight:[-st,0], ArrowUp:[0,-st], ArrowDown:[0,st]};
     if(m[e.key] && !S.flat){ e.preventDefault(); S.rot[0] += m[e.key][0]; S.rot[1] = Math.max(-80, Math.min(80, S.rot[1] + m[e.key][1])); ortho.rotate(S.rot); draw(); }
     else if(e.key === "+" || e.key === "=") zoomBy(1.2); else if(e.key === "-") zoomBy(1 / 1.2);
@@ -431,14 +433,15 @@
     /* 7 · school years lost: the countries in view that have Vision Atlas data (otherwise all 20) */
     const vaIn = VA.filter(inSet), va = vaIn.length ? vaIn : VA, total = d3.sum(VA, x => x.school_years_lost_per_year_ure);
     $("ans7").innerHTML = `Children in these countries lose about <strong>${people(d3.sum(va, x => x.school_years_lost_per_year_ure))}</strong> years of learning every year because their short- or long-sightedness isn’t corrected: the learning missed by every child who can’t see the board, added up. Across all 20 countries with data: <strong>${people(total)}</strong> years.${vaIn.length ? "" : " None of your countries in view has a Vision Atlas figure, so all 20 are shown."}`;
+    const shortYears = v => v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : Math.round(v / 1000) + "k";   /* one format for ticks, bar labels and the text: 312k, 1.2M */
     $("t7").textContent = `School years lost each year${vaIn.length ? ", countries in view" : " in 20 countries"}`;
-    mk("c7", {type:"bar", data:{labels:va.map(name), datasets:[{label:"School years lost a year", data:va.map(x => x.school_years_lost_per_year_ure), backgroundColor:va.map(x => tone(x)), borderWidth:0, borderRadius:2, barThickness:small() ? 14 : 16}]},
-      options:{indexAxis:"y", layout:{padding:{right:small() ? 48 : 80}}, plugins:{legend:{display:false}, endLabels:{on:"bars", fmt:v => v >= 1e6 ? fmt(v / 1e6, 2) + "M" : fmt(Math.round(v / 1000)) + "k"},
+    mk("c7", {type:"bar", data:{labels:va.map(name), datasets:[{label:"School years lost a year", data:va.map(x => x.school_years_lost_per_year_ure), backgroundColor:va.map(x => H && x === H ? COL.country : COL.region), borderWidth:0, borderRadius:2, barThickness:small() ? 14 : 16}]},
+      options:{indexAxis:"y", layout:{padding:{right:small() ? 48 : 80}}, plugins:{legend:{display:false}, endLabels:{on:"bars", fmt:shortYears},
         tooltip:customTip("tip7", p => { const x = va[p.dataIndex]; return {dim:"Learning lost to uncorrected refractive error", name:name(x), value:`${fmt(x.school_years_lost_per_year_ure)} school years lost every year`,
           note:x.lifetime_income_gain_primary_ppp_kusd != null ? `Correcting one primary-school child’s vision is worth about $${fmt(x.lifetime_income_gain_primary_ppp_kusd)}k in lifetime income (PPP).` : "", src:"IAPB Vision Atlas (Dhakhwa et al., 2024)"}; })},
-        scales:{x:{beginAtZero:true, grid:{color:COL.grid}, ticks:{callback:v => v >= 1e6 ? (v / 1e6) + "M" : (v / 1000) + "k", ...xTicks()}, title:ax(small() ? "Years lost each year" : "Years of schooling lost each year")},
+        scales:{x:{beginAtZero:true, grid:{color:COL.grid}, ticks:{callback:v => v === 0 ? "0" : shortYears(v), ...xTicks()}, title:ax(small() ? "Years lost each year" : "School years lost each year")},
                 y:{grid:{display:false}, ticks:{color:COL.ink, autoSkip:false, font:ctx => ({weight: H && va[ctx.index] === H ? "700" : "400", size:small() ? 13 : 14})}}}}});
-    $("a7").textContent = `Horizontal bar chart of school years lost each year to uncorrected refractive error: ${va.map(x => `${name(x)} ${fmt(x.school_years_lost_per_year_ure)}`).join(", ")}.`;
+    $("a7").textContent = `Horizontal bar chart of school years lost each year to uncorrected refractive error: ${va.map(x => `${name(x)} ${shortYears(x.school_years_lost_per_year_ure)}`).join(", ")}.`;
     $("c7").parentElement.style.height = Math.max(260, 70 + va.length * 26) + "px";
 
     drawFindings();
@@ -535,7 +538,7 @@
   }
 
   /* ================= Milestone 8: Vision Need Scorecard ================= */
-  const DEFAULT_W = [5, 5, 5, 5, 5, 5]; S.w = DEFAULT_W.slice(); S.scope = "all";   /* every factor starts equal; visitors change the weights to see what happens */
+  const DEFAULT_W = [5, 5, 5, 5, 5, 5]; S.w = DEFAULT_W.slice(); S.scope = "set";   /* the scorecard starts with the countries in view; "All 204 countries" is one click away */
   /* what each dimension means, in plain words, shown under its slider */
   const MEANING = ["Share of people who can’t see clearly at a distance, age-adjusted, 2023.", "Share of people projected to be short-sighted by 2050. Regional estimate.", "Share of that vision loss which glasses alone would correct.", "Share of over-50s who need glasses but don’t have the correct prescription.", "How much vision loss is projected to grow from 2023 to 2050, as populations grow and age.", "Share of people online. A rough stand-in for screen time and indoor life."];
   $("sliders").innerHTML = DIMS.map((d, i) => `<div class="slider"><label for="w${i}"><i style="background:${DCOL[i]}"></i>${d.label}</label><output id="wo${i}" for="w${i}">${S.w[i]}</output>

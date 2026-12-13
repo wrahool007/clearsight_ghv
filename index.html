@@ -47,7 +47,7 @@
     <a class="scrollcue" href="#questions" id="scrollCue">↓ Seven questions about your country</a>
   </div>
 
-  <aside class="card" id="card" aria-live="polite" aria-labelledby="cardName"></aside>
+  <section class="card" id="card" aria-live="polite" aria-labelledby="cardName"></section>
   </div>
 
   <div class="hero-globe">
@@ -71,7 +71,7 @@
       </div>
     </div>
       <p class="hint" id="searchMsg" role="status"></p>
-      <aside class="legend" id="legend" aria-label="Colour scale"></aside>
+      <section class="legend" id="legend" aria-label="Colour scale"></section>
       <div class="lens-wrap">
       <div class="lens" role="group" aria-label="What the globe shows">
       <fieldset class="seg" id="measure">
@@ -138,7 +138,7 @@
       <div class="q1-row">
       <figure class="chart">
         <figcaption class="ctitle" id="t1"></figcaption>
-        <div class="icons" id="c1" role="img" aria-describedby="a1"></div>
+        <div class="icons" id="c1" role="img" aria-label="Icon array: how many of 100 people around the chosen country cannot see clearly at a distance" aria-describedby="a1"></div>
         <div class="icon-key" id="k1" aria-hidden="true"></div>
         <p class="alt" id="a1"></p>
       </figure>
@@ -156,7 +156,7 @@
       <p class="answer" id="ans2"></p>
       <figure class="chart">
         <figcaption class="ctitle" id="t2"></figcaption>
-        <div class="box box--s"><canvas id="c2" role="img" aria-describedby="a2"></canvas><div class="ctip" id="tip2" hidden></div></div>
+        <div class="box box--s"><canvas id="c2" role="img" aria-label="100% stacked bar: share of distance vision loss that is uncorrected refractive error, by country in view" aria-describedby="a2"></canvas><div class="ctip" id="tip2" hidden></div></div>
         <p class="alt" id="a2"></p>
       </figure>
     </article>
@@ -167,7 +167,7 @@
       <p class="answer" id="ans3"></p>
       <figure class="chart">
         <figcaption class="ctitle" id="t3"></figcaption>
-        <div class="box box--s"><canvas id="c3" role="img" aria-describedby="a3"></canvas><div class="ctip" id="tip3" hidden></div></div>
+        <div class="box box--s"><canvas id="c3" role="img" aria-label="Bar chart: effective refractive error coverage for adults 50 and over, by country, 2023 with 2030 projections" aria-describedby="a3"></canvas><div class="ctip" id="tip3" hidden></div></div>
         <p class="chart-note">2030 projections are published for countries only, so the region and world bars show 2023.</p>
         <p class="alt" id="a3"></p>
       </figure>
@@ -179,7 +179,7 @@
       <p class="answer" id="ans4"></p>
       <figure class="chart">
         <figcaption class="ctitle" id="t4"></figcaption>
-        <div class="box"><canvas id="c4" role="img" aria-describedby="a4"></canvas><div class="ctip" id="tip4" hidden></div></div>
+        <div class="box"><canvas id="c4" role="img" aria-label="Line chart: myopia from 2000 to 2050, projected years dashed, by region and for the world" aria-describedby="a4"></canvas><div class="ctip" id="tip4" hidden></div></div>
         <p class="alt" id="a4"></p>
       </figure>
     </article>
@@ -190,7 +190,7 @@
       <p class="answer" id="ans5"></p>
       <figure class="chart">
         <figcaption class="ctitle" id="t5"></figcaption>
-        <div class="box"><canvas id="c5" role="img" aria-describedby="a5"></canvas><div class="ctip" id="tip5" hidden></div></div>
+        <div class="box"><canvas id="c5" role="img" aria-label="Scatter plot: internet use against myopia across 21 regions in 2020, with a fitted line" aria-describedby="a5"></canvas><div class="ctip" id="tip5" hidden></div></div>
         <p class="alt" id="a5"></p>
       </figure>
     </article>
@@ -201,7 +201,7 @@
       <p class="answer" id="ans6"></p>
       <figure class="chart">
         <figcaption class="ctitle" id="t6"></figcaption>
-        <div class="box"><canvas id="c6" role="img" aria-describedby="a6"></canvas><div class="ctip" id="tip6" hidden></div></div>
+        <div class="box"><canvas id="c6" role="img" aria-label="Dumbbell chart: short-sighted people today and in 2050, by region in view" aria-describedby="a6"></canvas><div class="ctip" id="tip6" hidden></div></div>
         <p class="alt" id="a6"></p>
       </figure>
     </article>
@@ -212,7 +212,7 @@
       <p class="answer" id="ans7"></p>
       <figure class="chart">
         <figcaption class="ctitle" id="t7"></figcaption>
-        <div class="box box--tall"><canvas id="c7" role="img" aria-describedby="a7"></canvas><div class="ctip" id="tip7" hidden></div></div>
+        <div class="box box--tall"><canvas id="c7" role="img" aria-label="Horizontal bar chart: school years lost each year to uncorrected refractive error, by country" aria-describedby="a7"></canvas><div class="ctip" id="tip7" hidden></div></div>
         <p class="alt" id="a7"></p>
       </figure>
     </article>
@@ -241,7 +241,7 @@
     <p class="answer" id="ansW"></p>
     <figure class="chart">
       <figcaption class="ctitle" id="tW"></figcaption>
-      <div class="box box--tall"><canvas id="cW" role="img" aria-describedby="aW"></canvas><div class="ctip" id="tipW" hidden></div></div>
+      <div class="box box--tall"><canvas id="cW" role="img" aria-label="Bar chart: economic cost of poor vision to work, by country in view" aria-describedby="aW"></canvas><div class="ctip" id="tipW" hidden></div></div>
       <p class="alt" id="aW"></p>
     </figure>
   </article>
@@ -267,7 +267,7 @@
     </div>
     <figure class="chart q">
       <figcaption class="ctitle" id="tR"></figcaption>
-      <div class="box box--radar"><canvas id="cR" role="img" aria-describedby="aR"></canvas><div class="ctip" id="tipR" hidden></div></div>
+      <div class="box box--radar"><canvas id="cR" role="img" aria-label="Radar chart: six need scores from 0 to 100 for the countries in view" aria-describedby="aR"></canvas><div class="ctip" id="tipR" hidden></div></div>
       <p class="alt" id="aR"></p>
     </figure>
   </div>
@@ -292,14 +292,14 @@
       </div>
     </div>
     <div class="sc-col sc-chart">
-      <h3 class="sc-head">2 · All countries</h3>
+      <h3 class="sc-head">2 · Countries in view</h3>
       <div class="scope" role="group" aria-label="Which countries to rank">
-        <label><input type="radio" name="scope" value="all" checked> <span>All 204 countries</span></label>
-        <label><input type="radio" name="scope" value="set"> <span>Countries in view</span></label>
+        <label><input type="radio" name="scope" value="set" checked> <span>Countries in view</span></label>
+        <label><input type="radio" name="scope" value="all"> <span>All 204 countries</span></label>
       </div>
       <figure class="chart q">
         <figcaption class="ctitle" id="tS"></figcaption>
-        <div class="chart-scroll" id="chartScroll"><div class="box box--score" id="boxS"><canvas id="cS" role="img" aria-describedby="aS"></canvas><div class="ctip" id="tipS" hidden></div></div></div>
+        <div class="chart-scroll" id="chartScroll" role="region" aria-label="Score chart for countries in the ranking"><div class="box box--score" id="boxS"><canvas id="cS" role="img" aria-label="Stacked bar chart: need score for each country in the ranking, split by dimension" aria-describedby="aS"></canvas><div class="ctip" id="tipS" hidden></div></div></div>
         <p class="alt" id="aS"></p>
       </figure>
     </div>
@@ -388,10 +388,11 @@
 
 <section class="vh" id="summary" aria-live="polite"></section>
 
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
 <script src="data/gvh-data.js"></script>
+<script src="vendor/countries-50m.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
